@@ -55,4 +55,25 @@ Mapeei o diagrama ER, como ultima coisa do dia vou criar a base relacional.
 Com a base criada, hoje vou criar o database.py. Creio que eu poderia ter criado a base direto no arquivo, mas preferi criar
 no pgadmin diretamente.
 
+Passei pelo processo de permitir o vscode usar .env, também botei lá o meu email pro user-agent.
 
+Estabeleci conexão com o postgres e testei.
+
+Preciso montar uma lógica que verifica se o author_key já está na base e depois associa ao nome correto em author_name.
+Exemplo de obra com mais de um autor:
+
+
+  "author_key": [
+    "OL10078575A",
+    "OL10078576A",
+    "OL10078577A"
+  ],
+  "author_name": [
+    "Sean Hillman",
+    "L. N. Hunter",
+    "Jen Sexton-Riley"
+  ],
+  "ebook_acces
+
+  Percebi que confundi a lógica da relação 1:N, agora book_key é FK em isbn ao invés de ter ISBN na tabela de livros.
+  O programa funcionou corretamente, o próximo passo é fazer um programa pra CLI.

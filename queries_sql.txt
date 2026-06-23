@@ -1,6 +1,6 @@
-Aqui vou guardar as principais queries para fins de documentação.
+Main queries used in the project:
 
-# Criação da base.
+-- Database creation:
 
 CREATE TABLE authors(
 author_key VARCHAR(50) PRIMARY KEY,
@@ -50,3 +50,9 @@ FOREIGN KEY (lang)
 REFERENCES languages(lang)
 ON DELETE CASCADE
 );
+
+-- Fixing 1:N logic errors:
+
+ALTER TABLE books DROP COLUMN isbn_code;
+ALTER TABLE isbn ADD COLUMN book_key VARCHAR(50) REFERENCES books(book_key) ON DELETE CASCADE;
+ALTER TABLE isbn ALTER COLUMN isbn_code TYPE VARCHAR(50);
