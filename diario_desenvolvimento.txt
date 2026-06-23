@@ -1,0 +1,51 @@
+diario_desenvolvimento
+
+# Dia 1
+
+Projeto:
+- Acessar API do Open Library
+- Salvar dados em banco relacional
+- Consultar dados através de CLI
+
+Arquivos planejados são:
+- scraping.py (pegar as informações do site) 
+- database.py (conectar na base de dados)
+- main.py (pra fazer consultas)
+
+Primeiro passo que vou tentar é usar requests para obter o json do site.
+
+Vi na documentação do site a maneira correta de acessar a API, tenho a estrutura básica pra fazer buscas.
+Todos os livros estão dentro da chave 'docs', aqui vai o resultado básico do request:
+
+{
+  "author_key": [
+    "OL6829705A"
+  ],
+  "author_name": [
+    "Kalayna Price"
+  ],
+  "cover_edition_key": "OL25886351M",
+  "cover_i": 8272447,
+  "ebook_access": "printdisabled",
+  "edition_count": 4,
+  "first_publish_year": 2012,
+  "has_fulltext": true,
+  "ia": [
+    "isbn_9780451464590_0"
+  ],
+  "ia_collection": [
+    "delawarecountydistrictlibrary-ol",
+    "hamiltonpubliclibrary-ol",
+    "internetarchivebooks",
+    "printdisabled",
+    "spokanepubliclibrary-ol"
+  ],
+  "key": "/works/OL17312607W",
+  "language": [
+    "eng"
+  ],
+  "public_scan_b": false,
+  "title": "Grave memory"
+}
+
+Mapeei o diagrama ER, como ultima coisa do dia vou criar a base relacional.
