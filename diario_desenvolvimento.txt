@@ -49,3 +49,10 @@ Todos os livros estão dentro da chave 'docs', aqui vai o resultado básico do r
 }
 
 Mapeei o diagrama ER, como ultima coisa do dia vou criar a base relacional.
+
+# Dia 2
+
+Com a base criada, hoje vou criar o database.py. Creio que eu poderia ter criado a base direto no arquivo, mas preferi criar
+no pgadmin diretamente.
+
+

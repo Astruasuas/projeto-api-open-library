@@ -1,0 +1,52 @@
+Aqui vou guardar as principais queries para fins de documentação.
+
+# Criação da base.
+
+CREATE TABLE authors(
+author_key VARCHAR(50) PRIMARY KEY,
+author_name TEXT
+);
+
+CREATE TABLE isbn(
+isbn_code VARCHAR(13) PRIMARY KEY
+);
+
+CREATE TABLE languages(
+lang VARCHAR(5) PRIMARY KEY
+);
+
+CREATE TABLE books(
+book_key VARCHAR(50) PRIMARY KEY,
+title TEXT,
+ebook_access VARCHAR(20),
+edition_count INT,
+first_publish_year INT,
+isbn_code VARCHAR(13),
+FOREIGN KEY (isbn_code) 
+REFERENCES isbn(isbn_code)
+ON DELETE SET NULL
+);
+
+CREATE TABLE author_book(
+author_key VARCHAR(50),
+book_key VARCHAR(50),
+PRIMARY KEY(author_key, book_key),
+FOREIGN KEY (author_key)
+REFERENCES authors(author_key)
+ON DELETE CASCADE,
+FOREIGN KEY (book_key)
+REFERENCES books(book_key)
+ON DELETE CASCADE
+);
+
+CREATE TABLE book_language(
+book_key VARCHAR(50),
+lang VARCHAR(5),
+PRIMARY KEY(book_key, lang),
+FOREIGN KEY (book_key)
+REFERENCES books(book_key)
+ON DELETE CASCADE,
+FOREIGN KEY (lang)
+REFERENCES languages(lang)
+ON DELETE CASCADE
+);
